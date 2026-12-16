@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS - AI Study Assistant</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#050914;color:#edf4ff}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:230px;background:#080e1c;border-right:1px solid #1c2b43;padding:22px 14px;position:fixed;inset:0 auto 0 0;z-index:5}
+.logo{text-align:center;padding:12px 0 30px}
+.logo-icon{font-size:42px;color:#168cff}
+.logo h1{font-size:27px;letter-spacing:3px;margin-top:8px}
+.logo p{font-size:12px;color:#91a8c6;margin-top:5px}
+.nav button{width:100%;padding:13px;margin:4px 0;text-align:left;border:0;border-radius:10px;background:transparent;color:#b8c9e0;font-size:15px}
+.nav button.active,.nav button:hover{background:#0758c8;color:white}
+.profile{position:absolute;bottom:22px;left:14px;right:14px;padding:15px;border:1px solid #1d304c;border-radius:13px;text-align:center;color:#b7c8df}
+.profile strong{display:block;color:white;margin-bottom:5px}
+.main{margin-left:230px;width:calc(100% - 230px);padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.top p{color:#a8bdd9}
+.status{color:#35e4a1;background:#073b32;padding:9px 15px;border-radius:25px;font-size:13px}
+.hero{background:linear-gradient(110deg,#09234a,#0756a8 55%,#101d3c);border:1px solid #2364a5;border-radius:18px;padding:30px;margin-bottom:22px;position:relative;overflow:hidden}
+.hero h2{font-size:clamp(25px,4vw,38px);margin-bottom:12px}
+.hero h2 span{color:#54b5ff}
+.hero p{color:#d5e8ff;line-height:1.7}
+.hero .tag{margin-top:14px;color:#8ecaff}
+.section-title{font-size:20px;margin:25px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:#0b1425;border:1px solid #20324c;border-radius:16px;padding:20px;min-width:0}
+.card h3{font-size:18px;margin-bottom:10px}
+.muted{color:#91a7c4;font-size:14px;line-height:1.6}
+.big-icon{font-size:25px;margin-bottom:12px}
+.action{border:1px solid #176fc9;background:#0756bd;color:white;border-radius:9px;padding:11px 15px;margin-top:15px}
+.action:hover{background:#0878ee}
+input,textarea{width:100%;background:#07101e;border:1px solid #263c59;border-radius:9px;padding:13px;color:white;outline:none;margin-top:12px}
+input:focus,textarea:focus{border-color:#168cff}
+.upload{border:1px dashed #278bea;border-radius:12px;padding:25px;text-align:center;margin-top:15px;color:#a8d6ff}
+.upload input{border:0}
+.chatbox{height:180px;overflow:auto;background:#07101e;border-radius:10px;padding:14px;margin-top:12px}
+.message{background:#17243a;padding:11px;border-radius:10px;margin:7px 0;line-height:1.5}
+.row{display:flex;gap:8px}
+.row input{flex:1}
+.row button{margin-top:12px}
+.hidden{display:none!important}
+.page{display:none}
+.page.show{display:block}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.stat{background:#101e33;border-radius:12px;padding:15px}
+.stat strong{font-size:23px;color:#5bb4ff;display:block;margin-bottom:5px}
+.list-item{padding:13px 0;border-bottom:1px solid #1b2b41;color:#d7e6fa}
+footer{text-align:center;color:#647a98;padding:30px;font-size:12px}
+@media(max-width:760px){
+.sidebar{width:65px;padding:12px 7px}
+.logo{padding:8px 0 20px}
+.logo h1{font-size:10px;letter-spacing:1px}
+.logo p,.nav .label,.profile{display:none}
+.logo-icon{font-size:27px}
+.nav button{text-align:center;font-size:20px;padding:13px 3px}
+.main{margin-left:65px;width:calc(100% - 65px);padding:14px}
+.grid{grid-template-columns:1fr}
+.hero{padding:22px}
+.stat-grid{grid-template-columns:1fr 1fr}
+.top p{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="logo">
+  <div class="logo-icon">✺</div>
+  <h1>JARVIS</h1><p>AI STUDY ASSISTANT</p>
+ </div>
+ <nav class="nav">
+  <button class="active" onclick="showPage('home',this)">⌂ <span class="label">Home</span></button>
+  <button onclick="showPage('teacher',this)">◉ <span class="label">AI Teacher</span></button>
+  <button onclick="showPage('pdf',this)">▤ <span class="label">PDF Assistant</span></button>
+  <button onclick="showPage('test',this)">☑ <span class="label">Mock Test</span></button>
+  <button onclick="showPage('library',this)">▣ <span class="label">Study Library</span></button>
+  <button onclick="showPage('progress',this)">▥ <span class="label">Progress</span></button>
+  <button onclick="showPage('settings',this)">⚙ <span class="label">Settings</span></button>
+ </nav>
+ <div class="profile"><strong>Gour Barman</strong>Student · JARVIS</div>
+</aside>
+
+<main class="main">
+ <header class="top"><p>Learn Smart. Grow Faster.</p><span class="status">● Online</span></header>
+
+ <section id="home" class="page show">
+  <div class="hero">
+   <h2>Welcome Back, <span>Gour!</span> 👋</h2>
+   <p>Your Personal AI Study Assistant — JARVIS</p>
+   <div class="tag">ASK · LEARN · PRACTICE · EXCEL</div>
+  </div>
+  <div class="grid">
+   <div class="card">
+    <h3>💬 JARVIS AI Chat</h3>
+    <p class="muted">Ask anything about your studies.</p>
+    <div class="chatbox" id="homechat"><div class="message">Hello! 👋 I'm JARVIS. Your study assistant dashboard is ready. AI connection will be added next.</div></div>
+    <div class="row"><input id="homequestion" placeholder="Type your question..."><button class="action" onclick="demoChat('homequestion','homechat')">➤</button></div>
+   </div>
+   <div class="card">
+    <h3>📄 PDF Assistant</h3>
+    <p class="muted">Choose your study PDF.</p>
+    <div class="upload"><div style="font-size:35px">☁</div><p>Select PDF files</p><input type="file" id="homefile" accept=".pdf" multiple onchange="showFiles(this,'homefiles')"><div id="homefiles"></div></div>
+   </div>
+   <div class="card">
+    <h3>☑ Mock Test</h3><p class="muted">Practice questions and check your knowledge.</p>
+    <button class="action" onclick="showPage('test',document.querySelectorAll('.nav button')[3])">Start Mock Test →</button>
+   </div>
+   <div class="card">
+    <h3>📚 Study Library</h3><p class="muted">Keep your notes and learning materials together.</p>
+    <button class="action" onclick="showPage('library',document.querySelectorAll('.nav button')[4])">Browse Library →</button>
+   </div>
+  </div>
+  <h3 class="section-title">Your Study Overview</h3>
+  <div class="stat-grid"><div class="stat"><strong>0</strong><span class="muted">Topics completed</span></div><div class="stat"><strong>0</strong><span class="muted">Mock tests</span></div><div class="stat"><strong>0%</strong><span class="muted">Progress</span></div></div>
+ </section>
+
+ <section id="teacher" class="page">
+  <h2>AI Teacher</h2><p class="muted">Ask questions and learn step by step.</p>
+  <div class="card" style="margin-top:18px">
+   <div class="chatbox" id="teacherchat"><div class="message">Hello Gour! Ask me a study question. The live AI connection will be added next.</div></div>
+   <div class="row"><input id="teacherquestion" placeholder="Ask your study question..."><button class="action" onclick="demoChat('teacherquestion','teacherchat')">Send</button></div>
+  </div>
+ </section>
+
+ <section id="pdf" class="page">
+  <h2>PDF Assistant</h2><p class="muted">Select study PDFs for your library.</p>
+  <div class="card" style="margin-top:18px"><div class="upload">📄<p>Choose PDF files</p><input type="file" accept=".pdf" multiple onchange="showFiles(this,'pdffiles')"><div id="pdffiles"></div></div><p class="muted" style="margin-top:15px">Permanent cloud upload and PDF analysis will be connected in the next step.</p></div>
+ </section>
+
+ <section id="test" class="page">
+  <h2>Mock Test</h2><p class="muted">Your practice test area.</p>
+  <div class="card" style="margin-top:18px">
+   <h3>Sample Practice Question</h3>
+   <p style="margin:18px 0">Which language is primarily used to build this backend?</p>
+   <label class="list-item"><input type="radio" name="q1" value="a" style="width:auto"> Python</label>
+   <label class="list-item"><input type="radio" name="q1" value="b" style="width:auto"> HTML</label>
+   <label class="list-item"><input type="radio" name="q1" value="c" style="width:auto"> CSS</label>
+   <button class="action" onclick="checkTest()">Submit Answer</button>
+   <p id="testresult" style="margin-top:15px"></p>
+  </div>
+ </section>
+
+ <section id="library" class="page">
+  <h2>Study Library</h2><p class="muted">Your learning materials will appear here.</p>
+  <div class="card" style="margin-top:18px">
+   <h3>📁 My Subjects</h3>
+   <div class="list-item">📂 Bengali Literature</div>
+   <div class="list-item">📂 General Knowledge</div>
+   <div class="list-item">📂 Mathematics</div>
+   <div class="list-item">📂 Science</div>
+   <div class="list-item">📂 Current Affairs</div>
+   <p class="muted" style="margin-top:15px">Cloud library and document search will be connected next.</p>
+  </div>
+ </section>
+
+ <section id="progress" class="page">
+  <h2>Study Progress</h2><p class="muted">Your learning statistics.</p>
+  <div class="stat-grid"><div class="stat"><strong>0</strong>Topics done</div><div class="stat"><strong>0</strong>Tests taken</div><div class="stat"><strong>0%</strong>Accuracy</div></div>
+ </section>
+
+ <section id="settings" class="page">
+  <h2>Settings</h2>
+  <div class="card" style="margin-top:18px">
+   <h3>Personal Profile</h3>
+   <p class="muted">Name: Gour Barman</p>
+   <p class="muted">Assistant: JARVIS</p>
+   <p class="muted">Theme: Dark Blue</p>
+   <p class="muted">Server: Render</p>
+  </div>
+ </section>
+ <footer>JARVIS AI STUDY ASSISTANT · YOUR PERSONAL LEARNING SPACE</footer>
+</main>
+</div>
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+ document.getElementById(id).classList.add('show');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+function demoChat(inputId,chatId){
+ const input=document.getElementById(inputId);
+ const chat=document.getElementById(chatId);
+ const value=input.value.trim();
+ if(!value)return;
+ const msg=document.createElement('div');
+ msg.className='message';
+ msg.textContent='You: '+value;
+ chat.appendChild(msg);
+ const reply=document.createElement('div');
+ reply.className='message';
+ reply.textContent='This is the dashboard demo. The real AI brain will be connected in the next development step.';
+ chat.appendChild(reply);
+ input.value='';
+ chat.scrollTop=chat.scrollHeight;
+}
+function showFiles(input,target){
+ const area=document.getElementById(target);
+ area.textContent='';
+ Array.from(input.files).forEach(file=>{
+  const p=document.createElement('p');
+  p.textContent='📄 '+file.name+' (selected, not uploaded yet)';
+  p.style.marginTop='8px';
+  area.appendChild(p);
+ });
+}
+function checkTest(){
+ const answer=document.querySelector('input[name="q1"]:checked');
+ const result=document.getElementById('testresult');
+ result.textContent=!answer?'Please select an answer.':answer.value==='a'?'Correct answer! 🎉':'Not quite. Correct answer: Python.';
+ result.style.color=answer&&answer.value==='a'?'#35e4a1':'#ffb86b';
+}
+</script>
+</body>
+</html>
